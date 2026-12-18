@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "site": {
+    "kicker": "Литературный альманах",
+    "title": "Между строк",
+    "subtitle": "Издание для одного читателя",
+    "issue": "Декабрь · 2026",
+    "circulation": "Тираж — один экземпляр",
+    "timeZone": "Europe/Moscow"
+  },
+  "editorial": {
+    "title": "От редакции",
+    "paragraphs": [
+      "Перед вами альманах, который выходит тиражом в один экземпляр. С 19 по 31 декабря здесь каждый день будет появляться новая публикация: загадка, стихотворение, письмо, а может быть, что-нибудь совсем неожиданное.",
+      "Читать можно в любом порядке и в любом настроении. Отвечать не обязательно, оценок не будет, домашнего задания — тем более. Прошлые выпуски всегда ждут в оглавлении."
+    ],
+    "signature": "Редакция"
+  },
+  "colophon": [
+    "Тираж: один экземпляр",
+    "Читатель: Аня",
+    "Редакция: временно засекречена"
+  ],
+  "footerNote": "Продолжение следует…",
+  "messages": {
+    "beforeFirstTitle": "Скоро первый выпуск",
+    "beforeFirst": "Первая публикация появится здесь {date}. А пока редакция дописывает последние строки.",
+    "emptyTitle": "Публикаций пока нет",
+    "empty": "Редакция готовит материалы. Загляните чуть позже.",
+    "notFound": "Такой публикации в альманахе пока нет. Показан свежий выпуск.",
+    "loadErrorTitle": "Номер не загрузился",
+    "loadError": "Не удалось загрузить публикации. Попробуйте обновить страницу чуть позже.",
+    "anonymous": "Автор пожелал остаться неизвестным"
+  },
+  "ornaments": {
+    "masthead": "assets/ornaments/masthead.svg",
+    "divider": "assets/ornaments/divider.svg",
+    "end": "assets/ornaments/end.svg",
+    "rubricDefault": "assets/ornaments/rubric-default.svg"
+  },
+  "rubrics": [
+    { "name": "На полях", "ornament": "assets/ornaments/rubric-na-polyah.svg" },
+    { "name": "Бюро расследований", "ornament": "assets/ornaments/rubric-byuro.svg" },
+    { "name": "Вне программы", "ornament": "assets/ornaments/rubric-vne-programmy.svg" },
+    { "name": "Почта редакции", "ornament": "assets/ornaments/rubric-pochta.svg" },
+    { "name": "Отдел абсурда", "ornament": "assets/ornaments/rubric-absurd.svg" },
+    { "name": "Антракт", "ornament": "assets/ornaments/rubric-antrakt.svg" },
+    { "name": "Послесловие", "ornament": "assets/ornaments/rubric-posleslovie.svg" }
+  ]
+}

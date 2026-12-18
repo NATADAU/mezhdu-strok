@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Между строк — литературный альманах</title>
+  <meta name="description" content="Литературный альманах «Между строк». Издание для одного читателя.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F4EFE5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/print.css?v=1" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#publication">Перейти к публикации</a>
+
+  <div class="preview-banner" id="preview-banner" role="region" aria-label="Режим предварительного просмотра" hidden></div>
+
+  <header class="masthead" id="masthead">
+    <p class="masthead__kicker" data-bind="site.kicker">Литературный альманах</p>
+    <h1 class="masthead__title" data-bind="site.title">Между строк</h1>
+    <p class="masthead__subtitle" data-bind="site.subtitle">Издание для одного читателя</p>
+    <img class="masthead__vignette" src="assets/ornaments/masthead.svg" alt="" aria-hidden="true" data-ornament="masthead" width="240" height="48">
+    <p class="masthead__imprint">
+      <span data-bind="site.issue">Декабрь · 2026</span>
+      <span class="masthead__sep" aria-hidden="true">✦</span>
+      <span data-bind="site.circulation">Тираж — один экземпляр</span>
+    </p>
+  </header>
+
+  <div class="layout">
+    <section class="editorial" id="editorial" aria-labelledby="editorial-title">
+      <h2 class="section-label" id="editorial-title" data-bind="editorial.title">От редакции</h2>
+      <div class="editorial__text" id="editorial-text">
+        <p>Перед вами альманах, который выходит тиражом в один экземпляр.</p>
+      </div>
+      <p class="editorial__signature" id="editorial-signature" data-bind="editorial.signature">Редакция</p>
+    </section>
+
+    <main class="main" id="main">
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+      <div class="publication-slot" id="publication" tabindex="-1">
+        <div class="state state--loading">
+          <p class="state__text">Готовим номер…</p>
+        </div>
+      </div>
+      <noscript>
+        <div class="state">
+          <p class="state__title">Нужен JavaScript</p>
+          <p class="state__text">Чтобы читать альманах, включите JavaScript в браузере.</p>
+        </div>
+      </noscript>
+      <nav class="pub-nav" id="pub-nav" aria-label="Соседние публикации" hidden></nav>
+    </main>
+
+    <nav class="toc" id="toc" aria-labelledby="toc-title">
+      <h2 class="section-label" id="toc-title">Оглавление</h2>
+      <div id="toc-body">
+        <p class="toc__empty">Оглавление появится вместе с первым выпуском.</p>
+      </div>
+    </nav>
+  </div>
+
+  <footer class="site-footer" id="site-footer">
+    <img class="site-footer__ornament" src="assets/ornaments/divider.svg" alt="" aria-hidden="true" data-ornament="divider" width="200" height="24">
+    <ul class="colophon" id="colophon">
+      <li>Тираж: один экземпляр</li>
+      <li>Читатель: Аня</li>
+      <li>Редакция: временно засекречена</li>
+    </ul>
+    <p class="site-footer__coda" data-bind="footerNote">Продолжение следует…</p>
+  </footer>
+
+  <script src="js/app.js?v=1" defer></script>
+</body>
+</html>

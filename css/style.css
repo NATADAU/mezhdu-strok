@@ -1,0 +1,1360 @@
+/* ==========================================================================
+   «Между строк» — основные стили
+   Mobile first. Палитра и шрифты — в переменных :root.
+   ========================================================================== */
+
+/* ---------- Шрифты (локальные, OFL). Если файлов нет — сработают системные ---------- */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-cyrillic-500-italic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/literata-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/literata-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/literata-cyrillic-400-italic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/literata-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/literata-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/literata-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/golos-text-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/golos-text-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/golos-text-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/golos-text-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Переменные ---------- */
+
+:root {
+  /* Палитра */
+  --paper: #F4EFE5;
+  --ink: #262522;
+  --bordeaux: #782F40;
+  --pine: #34483E;
+  --brass: #B49A6C;
+
+  /* Производные */
+  --ink-soft: #4A4741;
+  --rule: rgba(38, 37, 34, 0.18);
+  --rule-brass: var(--brass);
+
+  /* Шрифты */
+  --font-display: "Cormorant Garamond", "Cormorant", "EB Garamond", Garamond, "Times New Roman", Georgia, serif;
+  --font-text: "Literata", "PT Serif", Georgia, "Times New Roman", serif;
+  --font-ui: "Golos Text", "PT Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Ритм */
+  --gutter: clamp(1.125rem, 5vw, 2.5rem);
+  --measure: 36rem;
+  --space: 1.5rem;
+  --tap: 2.75rem;
+}
+
+/* ---------- База ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, h4, p, figure, blockquote, ol, ul {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--brass);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  color: var(--bordeaux);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bordeaux);
+  outline-offset: 3px;
+}
+
+[tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: var(--bordeaux);
+  color: var(--paper);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---------- Служебный стиль подписей ---------- */
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+  line-height: 1.3;
+}
+
+.section-label::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--brass);
+}
+
+/* ---------- Режим предварительного просмотра ---------- */
+
+.preview-banner {
+  background: var(--pine);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 0.85rem var(--gutter);
+}
+
+.preview-banner p + p,
+.preview-banner details {
+  margin-top: 0.35rem;
+}
+
+.preview-banner__note {
+  opacity: 0.85;
+}
+
+.preview-banner a,
+.preview-banner summary {
+  color: var(--paper);
+  text-decoration-color: var(--brass);
+  cursor: pointer;
+}
+
+.preview-banner a:hover {
+  color: var(--paper);
+  text-decoration-color: var(--paper);
+}
+
+.preview-banner :focus-visible {
+  outline-color: var(--paper);
+}
+
+.preview-banner__issues {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+/* ---------- Шапка ---------- */
+
+.masthead {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 6vw, 3.5rem) var(--gutter) clamp(1.5rem, 5vw, 2.75rem);
+  text-align: center;
+  position: relative;
+}
+
+.masthead::before,
+.masthead::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: var(--brass);
+}
+
+.masthead::before {
+  top: clamp(0.85rem, 3vw, 1.5rem);
+  box-shadow: 0 3px 0 0 var(--paper), 0 4px 0 0 var(--brass);
+}
+
+.masthead::after {
+  bottom: 0;
+}
+
+.masthead__kicker {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pine);
+  margin-top: 0.75rem;
+}
+
+.masthead__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 15.5vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  margin: 0.4rem 0 0.35rem;
+  color: var(--ink);
+}
+
+.masthead__subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 4.8vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--bordeaux);
+}
+
+.masthead__vignette {
+  display: block;
+  width: min(15rem, 70%);
+  margin: 1.1rem auto 0.9rem;
+}
+
+.masthead__imprint {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.masthead__sep {
+  color: var(--brass);
+}
+
+/* ---------- Сетка ---------- */
+
+.layout {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vw, 3rem) var(--gutter) 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 6vw, 3rem);
+}
+
+.editorial,
+.main,
+.toc {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+/* ---------- От редакции ---------- */
+
+.editorial__text p {
+  font-style: italic;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.editorial__text p + p {
+  margin-top: 0.6rem;
+}
+
+.editorial__signature {
+  margin-top: 0.6rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--bordeaux);
+}
+
+/* ---------- Уведомления и состояния ---------- */
+
+.notice {
+  margin-bottom: 1.5rem;
+  padding: 0.55rem 0 0.55rem 0.9rem;
+  border-left: 2px solid var(--bordeaux);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.publication-slot:focus {
+  outline: none;
+}
+
+.state {
+  text-align: center;
+  padding: 1rem 0 2rem;
+}
+
+.state--loading .state__text {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  color: var(--pine);
+}
+
+.state__ornament {
+  display: block;
+  width: 10rem;
+  margin: 0 auto 1.25rem;
+}
+
+.state__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.state__text {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.state__hint {
+  max-width: 28rem;
+  margin: 0.9rem auto 0;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.button {
+  min-height: var(--tap);
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--bordeaux);
+  color: var(--bordeaux);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.4em;
+  border: 1px solid var(--bordeaux);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--bordeaux);
+  vertical-align: 0.1em;
+}
+
+/* ---------- Публикация ---------- */
+
+.publication.is-entering {
+  animation: pub-enter 0.32s ease-out both;
+}
+
+@keyframes pub-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.pub-head {
+  margin-bottom: 1.75rem;
+}
+
+.pub-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.pub-meta__ornament {
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.pub-rubric {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+  line-height: 1.4;
+}
+
+.pub-dateline {
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  color: var(--pine);
+  line-height: 1.5;
+}
+
+.pub-number {
+  font-weight: 500;
+}
+
+.pub-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.pub-subtitle {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.pub-epigraph,
+.b-epigraph {
+  max-width: 22rem;
+  margin: 1.5rem 0 0 auto;
+  text-align: left;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.b-epigraph {
+  margin: 1.75rem 0 1.75rem auto;
+}
+
+.pub-epigraph p + p,
+.b-epigraph p + p {
+  margin-top: 0.4rem;
+}
+
+.pub-epigraph__source,
+.b-epigraph__source {
+  margin-top: 0.4rem;
+  text-align: right;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--pine);
+}
+
+.pub-epigraph__source::before,
+.b-epigraph__source::before {
+  content: "— ";
+}
+
+/* Тело публикации */
+
+.pub-body {
+  overflow-wrap: break-word;
+}
+
+.pub-body > * + * {
+  margin-top: 1.5rem;
+}
+
+.b-paragraph {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.pub-body > .b-paragraph + .b-paragraph {
+  margin-top: 0;
+  text-indent: 1.5em;
+}
+
+/* Буквица на две строки; абзац «обнимает» её, чтобы не задевать следующий */
+.has-dropcap {
+  display: flow-root;
+}
+
+.has-dropcap::first-letter {
+  float: left;
+  margin: 0.1em 0.1em 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 3.45em;
+  line-height: 0.82;
+  color: var(--bordeaux);
+}
+
+.b-heading {
+  margin-top: 2.25rem !important;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+h4.b-heading {
+  font-size: 1.3rem;
+}
+
+/* Цитата */
+
+.b-quote {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--brass);
+}
+
+.b-quote blockquote {
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.b-quote blockquote p + p {
+  margin-top: 0.5rem;
+}
+
+.b-quote__source {
+  margin-top: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--pine);
+}
+
+.b-quote__source::before {
+  content: "— ";
+}
+
+/* Стихи */
+
+.b-poem {
+  margin-left: clamp(0rem, 6vw, 2.5rem);
+}
+
+.b-poem__title {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.b-poem__stanza + .b-poem__stanza {
+  margin-top: 1em;
+}
+
+.b-poem__line {
+  display: block;
+  padding-left: calc(1.5em + var(--indent, 0em));
+  text-indent: -1.5em;
+  line-height: 1.6;
+}
+
+.b-poem__author {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+}
+
+/* Иллюстрации */
+
+.b-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.b-image figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--pine);
+}
+
+.b-image__credit {
+  display: block;
+  opacity: 0.8;
+}
+
+.b-image__error {
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* Орнамент */
+
+.b-ornament {
+  margin-top: 2.25rem !important;
+  margin-bottom: 0.75rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--brass);
+  line-height: 1;
+}
+
+.b-ornament img {
+  display: inline-block;
+  width: 10rem;
+}
+
+/* Загадка */
+
+.b-riddle {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--brass);
+  border-bottom: 1px solid var(--brass);
+  text-align: center;
+}
+
+.b-riddle__label {
+  margin-bottom: 0.85rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+}
+
+.b-riddle__label::before,
+.b-riddle__label::after {
+  content: "◆";
+  display: inline-block;
+  margin: 0 0.6em;
+  font-size: 0.55em;
+  vertical-align: 0.25em;
+  color: var(--brass);
+}
+
+.b-riddle__body {
+  max-width: 30rem;
+  margin: 0 auto;
+  font-style: italic;
+}
+
+.b-riddle__body > * + * {
+  margin-top: 0.75rem;
+}
+
+.b-riddle__body .b-poem {
+  margin-left: 0;
+  display: inline-block;
+  text-align: left;
+}
+
+/* Раскрывающиеся блоки */
+
+.b-details {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub-body > .b-details + .b-details {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.b-details__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--tap);
+  padding: 0.55rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.b-details__summary::-webkit-details-marker {
+  display: none;
+}
+
+.b-details__summary::marker {
+  content: "";
+}
+
+.b-details__summary::before {
+  content: "+";
+  flex: 0 0 auto;
+  width: 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--bordeaux);
+}
+
+.b-details[open] > .b-details__summary::before {
+  content: "−";
+}
+
+.b-reveal[data-kind="gift"] > .b-details__summary::before {
+  content: "✦";
+  font-size: 1rem;
+}
+
+.b-details__summary:hover {
+  color: var(--bordeaux);
+}
+
+.b-details__summary:focus-visible {
+  outline-offset: 0;
+}
+
+.b-details__body {
+  margin: 0 0 1.1rem 0.45rem;
+  padding: 0.15rem 0 0.15rem 1.25rem;
+  border-left: 1px solid var(--brass);
+}
+
+.b-details__body > * + * {
+  margin-top: 0.75rem;
+}
+
+.b-details[open] > .b-details__body {
+  animation: details-open 0.25s ease-out;
+}
+
+@keyframes details-open {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Ссылка */
+
+.b-link a {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.b-link a::before {
+  content: "→ ";
+  color: var(--bordeaux);
+}
+
+.b-link__note {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--pine);
+}
+
+.b-unknown {
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--bordeaux);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--bordeaux);
+}
+
+/* Подпись */
+
+.pub-signature {
+  margin-top: 2.5rem;
+}
+
+.pub-signature__name {
+  text-align: right;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.pub-signature__name.is-anonymous {
+  color: var(--ink-soft);
+}
+
+.pub-signature__note {
+  text-align: right;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--pine);
+}
+
+.pub-signature__ornament {
+  display: block;
+  width: 3.5rem;
+  margin: 2rem auto 0;
+}
+
+/* ---------- Навигация по выпускам ---------- */
+
+.pub-nav {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-ui);
+}
+
+.pub-nav__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pub-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.pub-nav__link--next {
+  text-align: right;
+  grid-column: 2;
+}
+
+.pub-nav__dir {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.pub-nav__link--prev .pub-nav__dir::before {
+  content: "← ";
+}
+
+.pub-nav__link--next .pub-nav__dir::after {
+  content: " →";
+}
+
+.pub-nav__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.pub-nav__link:hover .pub-nav__title {
+  color: var(--bordeaux);
+  text-decoration-color: currentColor;
+}
+
+.pub-nav__tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.pub-nav__latest,
+.pub-nav__print {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.pub-nav__latest {
+  color: var(--bordeaux);
+}
+
+.pub-nav__print {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--pine);
+  text-decoration: underline;
+  text-decoration-color: var(--brass);
+  text-underline-offset: 0.22em;
+}
+
+.pub-nav__print:hover {
+  color: var(--bordeaux);
+}
+
+/* ---------- Оглавление ---------- */
+
+.toc__list {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.toc__item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc__link {
+  display: grid;
+  gap: 0.15rem;
+  min-height: var(--tap);
+  padding: 0.7rem 0 0.75rem;
+  text-decoration: none;
+}
+
+.toc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.toc__rubric::before {
+  content: "·";
+  margin-right: 0.6rem;
+  color: var(--brass);
+}
+
+.toc__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.toc__flags {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-style: italic;
+  color: var(--bordeaux);
+}
+
+.toc__link:hover .toc__title {
+  color: var(--bordeaux);
+}
+
+.toc__link[aria-current="page"] .toc__title {
+  color: var(--bordeaux);
+}
+
+.toc__link[aria-current="page"] .toc__title::before {
+  content: "◆";
+  display: inline-block;
+  margin-right: 0.45em;
+  font-size: 0.5em;
+  vertical-align: 0.35em;
+  color: var(--brass);
+}
+
+.toc__empty {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Подвал ---------- */
+
+.site-footer {
+  max-width: 72rem;
+  margin: clamp(3rem, 8vw, 5rem) auto 0;
+  padding: 0 var(--gutter) clamp(2.5rem, 7vw, 4rem);
+  text-align: center;
+}
+
+.site-footer__ornament {
+  display: block;
+  width: 11rem;
+  margin: 0 auto 1.25rem;
+}
+
+.colophon {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pine);
+}
+
+.site-footer__coda {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--bordeaux);
+}
+
+/* ==========================================================================
+   Планшет
+   ========================================================================== */
+
+@media (min-width: 48rem) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  .colophon {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 0;
+  }
+
+  .colophon li + li::before {
+    content: "·";
+    margin: 0 0.9rem;
+    color: var(--brass);
+  }
+
+  .toc__list {
+    columns: 2;
+    column-gap: 2.5rem;
+    border-top: 0;
+  }
+
+  .toc__item {
+    break-inside: avoid;
+  }
+}
+
+/* ==========================================================================
+   Широкий экран: асимметричная журнальная композиция
+   ========================================================================== */
+
+@media (min-width: 64rem) {
+  .masthead {
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    grid-template-areas:
+      "kicker  imprint"
+      "title   title"
+      "vignette subtitle";
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: end;
+    text-align: left;
+    padding-top: 3.25rem;
+  }
+
+  .masthead__kicker {
+    grid-area: kicker;
+    margin-top: 0.75rem;
+  }
+
+  .masthead__imprint {
+    grid-area: imprint;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+  }
+
+  .masthead__title {
+    grid-area: title;
+    margin: 1.5rem 0 1.25rem;
+    font-size: clamp(6rem, 10.5vw, 9rem);
+    margin-left: -0.04em;
+  }
+
+  .masthead__vignette {
+    grid-area: vignette;
+    width: 100%;
+    max-width: 15rem;
+    margin: 0;
+    align-self: center;
+  }
+
+  .masthead__subtitle {
+    grid-area: subtitle;
+    padding-left: calc(clamp(2rem, 4vw, 3.5rem) + 1px);
+    font-size: 1.85rem;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 42rem);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "editorial main"
+      "toc       main";
+    column-gap: clamp(3rem, 6vw, 6rem);
+    row-gap: 2.75rem;
+    justify-content: start;
+    padding-top: 3rem;
+  }
+
+  .editorial,
+  .main,
+  .toc {
+    max-width: none;
+    margin: 0;
+  }
+
+  .editorial {
+    grid-area: editorial;
+  }
+
+  .main {
+    grid-area: main;
+    padding-left: clamp(2rem, 4vw, 3.5rem);
+    border-left: 1px solid var(--rule);
+    min-width: 0;
+  }
+
+  .toc {
+    grid-area: toc;
+    align-self: start;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    padding-right: 0.25rem;
+  }
+
+  .toc__list {
+    columns: 1;
+    border-top: 1px solid var(--rule);
+  }
+
+  .editorial__text p {
+    font-size: 0.95rem;
+  }
+
+  .pub-title {
+    font-size: clamp(3rem, 4.5vw, 3.75rem);
+  }
+
+  .pub-meta__ornament {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .b-image--wide {
+    margin-right: calc(-1 * clamp(0rem, 4vw, 4rem));
+  }
+}
+
+@media (min-width: 90rem) {
+  .layout,
+  .masthead {
+    max-width: 78rem;
+  }
+}
+
+/* ---------- Деликатность движения ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

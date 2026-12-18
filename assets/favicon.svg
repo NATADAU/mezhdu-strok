@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#F4EFE5"/>
+  <path d="M32 5 L59 32 L32 59 L5 32 Z" fill="none" stroke="#B49A6C" stroke-width="2"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#782F40">М</text>
+</svg>
