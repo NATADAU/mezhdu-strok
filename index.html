@@ -21,12 +21,7 @@
     <p class="masthead__kicker" data-bind="site.kicker">Литературный альманах</p>
     <h1 class="masthead__title" data-bind="site.title">Между строк</h1>
     <p class="masthead__subtitle" data-bind="site.subtitle">Издание для одного читателя</p>
-    <div class="masthead__vignette winter-vignette" aria-hidden="true">
-      <img src="assets/ornaments/winter.svg" alt="" width="240" height="64">
-      <span class="winter-star winter-star--one">✦</span>
-      <span class="winter-star winter-star--two">✧</span>
-      <span class="winter-star winter-star--three">✦</span>
-    </div>
+    <img class="masthead__vignette" src="assets/ornaments/masthead.svg" alt="" aria-hidden="true" data-ornament="masthead" width="240" height="48">
     <p class="masthead__tagline" data-bind="site.tagline">Тринадцать дней до Нового года — тринадцать новых страниц</p>
     <p class="masthead__imprint">
       <span data-bind="site.issue">Декабрь · 2026</span>
@@ -36,7 +31,7 @@
   </header>
 
   <div class="layout">
-    <details class="editorial" id="editorial" aria-labelledby="editorial-title">
+    <details open class="editorial" id="editorial" aria-labelledby="editorial-title">
       <summary class="section-label" id="editorial-title" data-bind="editorial.title">От редакции</summary>
       <div class="editorial__text" id="editorial-text">
         <p>Перед вами альманах, который выходит тиражом в один экземпляр.</p>
