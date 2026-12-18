@@ -1386,3 +1386,8 @@ h4.b-heading {
     scroll-behavior: auto !important;
   }
 }
+
+/* Печать доступна в десктопной версии. */
+@media (max-width: 47.999rem), (hover: none) and (pointer: coarse) {
+  .pub-nav__print { display: none; }
+}
