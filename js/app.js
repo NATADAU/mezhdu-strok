@@ -22,6 +22,7 @@
       kicker: 'Литературный альманах',
       title: 'Между строк',
       subtitle: 'Издание для одного читателя',
+      tagline: 'Тринадцать дней до Нового года — тринадцать новых страниц',
       issue: 'Декабрь · 2026',
       circulation: 'Тираж — один экземпляр',
       timeZone: DEFAULT_TIME_ZONE
@@ -31,12 +32,12 @@
     colophon: [],
     footerNote: 'Продолжение следует…',
     messages: {
-      beforeFirstTitle: 'Скоро первый выпуск',
+      beforeFirstTitle: 'Скоро первая страница',
       beforeFirst: 'Первая публикация появится здесь {date}.',
       emptyTitle: 'Публикаций пока нет',
       empty: 'Редакция готовит материалы. Загляните чуть позже.',
-      notFound: 'Такой публикации в альманахе пока нет. Показан свежий выпуск.',
-      loadErrorTitle: 'Номер не загрузился',
+      notFound: 'Такой публикации в альманахе пока нет. Показана последняя доступная публикация.',
+      loadErrorTitle: 'Публикация не загрузилась',
       loadError: 'Не удалось загрузить публикации. Попробуйте обновить страницу чуть позже.',
       anonymous: 'Автор пожелал остаться неизвестным'
     },
@@ -702,7 +703,7 @@
       el('div', { class: 'pub-meta__text' }, [
         pub.rubric ? el('p', { class: 'pub-rubric', text: pub.rubric }) : null,
         el('p', { class: 'pub-dateline' }, [
-          pub.number !== null ? el('span', { class: 'pub-number', text: '№ ' + pub.number }) : null,
+          pub.number !== null ? el('span', { class: 'pub-number', text: 'Страница ' + pub.number }) : null,
           pub.number !== null ? el('span', { class: 'pub-dateline__sep', 'aria-hidden': 'true', text: ' · ' }) : null,
           el('time', { datetime: pub.date, text: formatDate(pub.date, 'full') })
         ].concat(badges))
@@ -770,7 +771,7 @@
 
     var tools = el('div', { class: 'pub-nav__tools' });
     if (pub !== latest) {
-      tools.appendChild(el('a', { class: 'pub-nav__latest', href: '#' + latest.id, text: 'К свежему выпуску' }));
+      tools.appendChild(el('a', { class: 'pub-nav__latest', href: '#' + latest.id, text: 'К последней публикации' }));
     }
     var print = el('button', { class: 'pub-nav__print', type: 'button', text: 'Напечатать публикацию' });
     print.addEventListener('click', function () { window.print(); });
@@ -784,7 +785,7 @@
     clear(body);
     var list = state.available;
     if (!list.length) {
-      body.appendChild(el('p', { class: 'toc__empty', text: 'Оглавление появится вместе с первым выпуском.' }));
+      body.appendChild(el('p', { class: 'toc__empty', text: 'Оглавление появится вместе с первой публикацией.' }));
       return;
     }
     var latest = list[list.length - 1];

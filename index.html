@@ -9,7 +9,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#F4EFE5">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <link rel="stylesheet" href="css/print.css?v=2" media="print">
 </head>
 <body>
@@ -21,7 +21,13 @@
     <p class="masthead__kicker" data-bind="site.kicker">Литературный альманах</p>
     <h1 class="masthead__title" data-bind="site.title">Между строк</h1>
     <p class="masthead__subtitle" data-bind="site.subtitle">Издание для одного читателя</p>
-    <img class="masthead__vignette" src="assets/ornaments/masthead.svg" alt="" aria-hidden="true" data-ornament="masthead" width="240" height="48">
+    <div class="masthead__vignette winter-vignette" aria-hidden="true">
+      <img src="assets/ornaments/winter.svg" alt="" width="240" height="64">
+      <span class="winter-star winter-star--one">✦</span>
+      <span class="winter-star winter-star--two">✧</span>
+      <span class="winter-star winter-star--three">✦</span>
+    </div>
+    <p class="masthead__tagline" data-bind="site.tagline">Тринадцать дней до Нового года — тринадцать новых страниц</p>
     <p class="masthead__imprint">
       <span data-bind="site.issue">Декабрь · 2026</span>
       <span class="masthead__sep" aria-hidden="true">✦</span>
@@ -30,19 +36,19 @@
   </header>
 
   <div class="layout">
-    <section class="editorial" id="editorial" aria-labelledby="editorial-title">
-      <h2 class="section-label" id="editorial-title" data-bind="editorial.title">От редакции</h2>
+    <details class="editorial" id="editorial" aria-labelledby="editorial-title">
+      <summary class="section-label" id="editorial-title" data-bind="editorial.title">От редакции</summary>
       <div class="editorial__text" id="editorial-text">
         <p>Перед вами альманах, который выходит тиражом в один экземпляр.</p>
       </div>
       <p class="editorial__signature" id="editorial-signature" data-bind="editorial.signature">Редакция</p>
-    </section>
+    </details>
 
     <main class="main" id="main">
       <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
       <div class="publication-slot" id="publication" tabindex="-1">
         <div class="state state--loading">
-          <p class="state__text">Готовим номер…</p>
+          <p class="state__text">Готовим страницу…</p>
         </div>
       </div>
       <noscript>
@@ -63,7 +69,7 @@
     <nav class="toc" id="toc" aria-labelledby="toc-title">
       <h2 class="section-label" id="toc-title">Оглавление</h2>
       <div id="toc-body">
-        <p class="toc__empty">Оглавление появится вместе с первым выпуском.</p>
+        <p class="toc__empty">Оглавление появится вместе с первой публикацией.</p>
       </div>
     </nav>
   </div>
@@ -72,12 +78,11 @@
     <img class="site-footer__ornament" src="assets/ornaments/divider.svg" alt="" aria-hidden="true" data-ornament="divider" width="200" height="24">
     <ul class="colophon" id="colophon">
       <li>Тираж: один экземпляр</li>
-      <li>Читатель: Аня</li>
       <li>Редакция: временно засекречена</li>
     </ul>
     <p class="site-footer__coda" data-bind="footerNote">Продолжение следует…</p>
   </footer>
 
-  <script src="js/app.js?v=2" defer></script>
+  <script src="js/app.js?v=3" defer></script>
 </body>
 </html>
