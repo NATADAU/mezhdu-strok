@@ -39,12 +39,39 @@
     "rubricDefault": "assets/ornaments/rubric-default.svg"
   },
   "rubrics": [
-    { "name": "На полях", "ornament": "assets/ornaments/rubric-na-polyah.svg" },
-    { "name": "Бюро расследований", "ornament": "assets/ornaments/rubric-byuro.svg" },
-    { "name": "Вне программы", "ornament": "assets/ornaments/rubric-vne-programmy.svg" },
-    { "name": "Почта редакции", "ornament": "assets/ornaments/rubric-pochta.svg" },
-    { "name": "Отдел абсурда", "ornament": "assets/ornaments/rubric-absurd.svg" },
-    { "name": "Антракт", "ornament": "assets/ornaments/rubric-antrakt.svg" },
-    { "name": "Послесловие", "ornament": "assets/ornaments/rubric-posleslovie.svg" }
-  ]
+    {
+      "name": "На полях",
+      "ornament": "assets/ornaments/rubric-na-polyah.svg"
+    },
+    {
+      "name": "Бюро расследований",
+      "ornament": "assets/ornaments/rubric-byuro.svg"
+    },
+    {
+      "name": "Вне программы",
+      "ornament": "assets/ornaments/rubric-vne-programmy.svg"
+    },
+    {
+      "name": "Почта редакции",
+      "ornament": "assets/ornaments/rubric-pochta.svg"
+    },
+    {
+      "name": "Отдел абсурда",
+      "ornament": "assets/ornaments/rubric-absurd.svg"
+    },
+    {
+      "name": "Антракт",
+      "ornament": "assets/ornaments/rubric-antrakt.svg"
+    },
+    {
+      "name": "Послесловие",
+      "ornament": "assets/ornaments/rubric-posleslovie.svg"
+    },
+    {
+      "name": "От нашего читателя"
+    }
+  ],
+  "feedback": {
+    "url": ""
+  }
 }

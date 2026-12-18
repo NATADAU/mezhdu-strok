@@ -27,6 +27,7 @@
       timeZone: DEFAULT_TIME_ZONE
     },
     editorial: { title: 'От редакции', paragraphs: [], signature: '' },
+    feedback: { url: '' },
     colophon: [],
     footerNote: 'Продолжение следует…',
     messages: {
@@ -191,6 +192,29 @@
     } catch (e) {
       return false;
     }
+  }
+
+  // Только ссылки на Google Формы; пустая настройка не создаёт мёртвую кнопку.
+  function feedbackUrl(value) {
+    var href = safeUrl(value, 'link');
+    if (!href) return null;
+    try {
+      var url = new URL(href);
+      if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
+      if (url.hostname === 'forms.gle' && url.pathname.length > 1) return url.href;
+      if (url.hostname === 'docs.google.com' && /^\/forms\/.+/.test(url.pathname)) return url.href;
+    } catch (e) { /* Относительные адреса формы не принимаются. */ }
+    return null;
+  }
+
+  function bindFeedback() {
+    var section = document.getElementById('feedback');
+    var link = document.getElementById('feedback-link');
+    var href = feedbackUrl(state.config.feedback.url);
+    section.hidden = !href;
+    if (href) link.setAttribute('href', href);
+    else link.removeAttribute('href');
+    if (state.config.feedback.url && !href) warn('Ссылка обратной связи отклонена: нужен HTTPS-адрес Google Формы.');
   }
 
   /* ------------------------------------------------------------------ *
@@ -916,6 +940,7 @@
       state.config = normalizeConfig(results[0]);
       state.today = state.simulatedDate || todayIn(state.config.site.timeZone);
       bindConfigText();
+      bindFeedback();
 
       var pubResult = results[1];
       if (!pubResult.ok) {
