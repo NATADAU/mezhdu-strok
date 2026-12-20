@@ -108,6 +108,13 @@
     return out;
   }
 
+  // Книжная типографика: неразрывные пробелы, без изменения исходных текстов.
+  function typography(value) {
+    if (typeof value !== 'string') return value;
+    return value.replace(/(^|[^А-Яа-яЁёA-Za-z0-9_-])(а|в|во|и|к|ко|с|со|у|о|об|от|до|за|из|на|не|ни|но|по|под|над|при|для|без|про|через|или|да|то|что)[ \t]+(?=\S)/gi, '$1$2\u00A0')
+      .replace(/(^|[^А-Яа-яЁё])([А-ЯЁ]\.)[ \t]*(?=[А-ЯЁ])/g, '$1$2\u00A0');
+  }
+
   // Безопасное создание элементов: текст попадает в DOM только через textContent.
   function el(tag, attrs, children) {
     var node = document.createElement(tag);
@@ -116,13 +123,13 @@
         var val = attrs[key];
         if (val === null || val === undefined || val === false) return;
         if (key === 'class') node.className = val;
-        else if (key === 'text') node.textContent = val;
+        else if (key === 'text') node.textContent = typography(val);
         else node.setAttribute(key, val === true ? '' : String(val));
       });
     }
     (children || []).forEach(function (child) {
       if (child === null || child === undefined || child === false) return;
-      node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
+      node.appendChild(typeof child === 'string' ? document.createTextNode(typography(child)) : child);
     });
     return node;
   }
@@ -136,7 +143,7 @@
     var lines = text.split(/\r?\n/);
     lines.forEach(function (line, i) {
       if (i > 0) node.appendChild(document.createElement('br'));
-      node.appendChild(document.createTextNode(line));
+      node.appendChild(document.createTextNode(typography(line)));
     });
     return node;
   }
@@ -581,7 +588,7 @@
     Array.prototype.forEach.call(nodes, function (node) {
       var value = str(getPath(state.config, node.getAttribute('data-bind')));
       if (value) {
-        node.textContent = value;
+        node.textContent = typography(value);
         node.hidden = false;
       } else {
         node.hidden = true;
@@ -638,7 +645,7 @@
 
   function showNotice(text) {
     if (!text) { dom.notice.hidden = true; dom.notice.textContent = ''; return; }
-    dom.notice.textContent = text;
+    dom.notice.textContent = typography(text);
     dom.notice.hidden = false;
   }
 
