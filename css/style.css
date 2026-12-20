@@ -1391,3 +1391,9 @@ h4.b-heading {
 @media (max-width: 47.999rem), (hover: none) and (pointer: coarse) {
   .pub-nav__print { display: none; }
 }
+
+/* Читаемость основного текста на телефонах. */
+@media screen and (max-width: 47.999rem) {
+  .pub-body { font-size: 1.1875rem; line-height: 1.75; }
+  .editorial__text p { font-size: 1.125rem; line-height: 1.7; }
+}
