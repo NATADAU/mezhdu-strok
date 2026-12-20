@@ -649,8 +649,8 @@ button {
 }
 
 .b-paragraph {
-  hyphens: auto;
-  -webkit-hyphens: auto;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 .pub-body > .b-paragraph + .b-paragraph {
@@ -1031,7 +1031,7 @@ h4.b-heading {
   font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
