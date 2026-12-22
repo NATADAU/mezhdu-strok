@@ -1397,3 +1397,126 @@ h4.b-heading {
   .pub-body { font-size: 1.1875rem; line-height: 1.75; }
   .editorial__text p { font-size: 1.125rem; line-height: 1.7; }
 }
+
+
+/* 23 декабря: картинная галерея и добровольное сопоставление. */
+.b-gallery__hint, .b-matching__hint {
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: .9rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.b-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem .85rem;
+  align-items: start;
+}
+.b-gallery__figure { min-width: 0; margin: 0; }
+.b-gallery__figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.b-gallery__image {
+  display: block;
+  background: transparent;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+.b-gallery__image img { display: block; width: 100%; height: auto; }
+.b-gallery__image--crop img { aspect-ratio: 4 / 3; height: auto; object-fit: cover; width: 100%; }
+.b-gallery__figure figcaption {
+  font-family: var(--font-ui);
+  font-size: .82rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  margin-top: .48rem;
+}
+.b-gallery__artist, .b-gallery__title { display: block; }
+.b-gallery__artist { font-weight: 600; color: var(--bordeaux); }
+
+.gallery-dialog {
+  width: max-content;
+  max-width: calc(100vw - 1.25rem);
+  max-height: calc(100vh - 1rem);
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: .65rem;
+  border: 1px solid var(--brass);
+  background: var(--paper);
+  color: var(--ink);
+  overflow: auto;
+}
+.gallery-dialog::backdrop { background: rgba(22, 24, 30, .88); }
+.gallery-dialog img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  max-height: 78dvh;
+  display: block;
+  object-fit: contain;
+  margin: 0 auto;
+}
+.gallery-dialog__close {
+  display: block;
+  margin: 0 0 .4rem auto;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  font: .875rem var(--font-ui);
+  padding: .45rem .7rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.gallery-dialog__caption {
+  font: .85rem/1.5 var(--font-ui);
+  padding-top: .5rem;
+  text-align: center;
+}
+.b-matching > .b-heading { margin-top: 0 !important; margin-bottom: .5rem; }
+.b-matching__item { border-top: 1px solid var(--rule); padding: 1rem 0; }
+.b-matching__item:last-child { border-bottom: 1px solid var(--rule); }
+.b-matching__letter {
+  font-family: var(--font-ui);
+  color: var(--bordeaux);
+  font-size: .9rem;
+  font-weight: 600;
+  margin-bottom: .25rem;
+}
+.b-matching__text { line-height: 1.65; }
+.b-matching__text--poem { line-height: 1.6; }
+.b-matching__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: .6rem;
+}
+.b-matching__button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .25rem .5rem;
+  border: 1px solid var(--brass);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: .95rem;
+  cursor: pointer;
+}
+.b-matching__button[aria-pressed="true"] {
+  background: var(--bordeaux);
+  border-color: var(--bordeaux);
+  color: var(--paper);
+}
+.b-matching__button:focus-visible, .b-gallery__image:focus-visible,
+.gallery-dialog__close:focus-visible { outline: 2px solid #315478; outline-offset: 3px; }
+.b-empty-frame { padding: .4rem; border: 1px solid var(--brass); }
+.b-empty-frame__inner { border: 1px solid var(--brass); padding: 1rem; text-align: center; }
+.b-empty-frame__title {
+  font: 600 1.5rem/1.25 var(--font-display);
+  color: #315478;
+  margin-bottom: .5rem;
+}
+.b-empty-frame__inner p { line-height: 1.6; }
+@media (max-width: 350px) {
+  .b-gallery__grid { grid-template-columns: minmax(0, 1fr); }
+}

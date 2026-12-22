@@ -532,6 +532,107 @@
       ]);
     },
 
+    // Галерея: только согласованная миниатюра кадрируется; увеличенная версия — целиком.
+    gallery: function (b) {
+      var items = Array.isArray(b.items) ? b.items : [];
+      var grid = el('div', { class: 'b-gallery__grid' });
+      var section = el('section', { class: 'b-gallery', 'aria-label': 'Картинная галерея' }, [
+        el('p', { class: 'b-gallery__hint', text: 'Нажми на картину, чтобы рассмотреть её целиком.' }),
+        grid
+      ]);
+      var dialog = null;
+      if (!state.dryRun) {
+        dialog = el('dialog', { class: 'gallery-dialog', 'aria-label': 'Увеличенная картина' });
+        section.appendChild(dialog);
+      }
+      items.forEach(function (item, index) {
+        if (!isObject(item)) return;
+        var src = safeUrl(item.src, 'image');
+        var alt = str(item.alt);
+        var number = item.number || index + 1;
+        var caption = str(item.artist) + '. «' + str(item.title) + '», ' + str(item.year);
+        if (!src || !alt) { warn('Галерея: нет пути или описания картины ' + number); return; }
+        var figure = el('figure', { class: 'b-gallery__figure' });
+        if (!state.dryRun) {
+          var img = el('img', { src: src, alt: alt, width: item.width, height: item.height, loading: 'lazy', decoding: 'async' });
+          var link = el('a', { href: src, target: '_blank', rel: 'noopener', class: 'b-gallery__image' + (item.crop === true ? ' b-gallery__image--crop' : ''), 'aria-label': 'Увеличить картину ' + number + ': ' + caption }, [img]);
+          img.addEventListener('error', function () {
+            if (img.parentNode) img.parentNode.replaceChild(el('span', { class: 'b-image__error', text: 'Изображение не загрузилось: ' + alt }), img);
+          });
+          link.addEventListener('click', function (event) {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
+            event.preventDefault();
+            clear(dialog);
+            var close = el('button', { type: 'button', class: 'gallery-dialog__close', text: 'Закрыть ×' });
+            close.addEventListener('click', function () { dialog.close(); });
+            dialog.appendChild(close);
+            dialog.appendChild(el('img', { src: src, alt: alt, width: item.width, height: item.height }));
+            dialog.appendChild(el('p', { class: 'gallery-dialog__caption', text: caption }));
+            dialog.showModal();
+            close.focus();
+            dialog.addEventListener('close', function () { link.focus(); }, { once: true });
+          });
+          figure.appendChild(link);
+        }
+        var artistLine = el('span', { class: 'b-gallery__artist', text: number + '. ' + str(item.artist) });
+        var titleLine = el('span', { class: 'b-gallery__title', text: '«' + str(item.title) + '», ' + str(item.year) });
+        figure.appendChild(el('figcaption', null, [artistLine, titleLine]));
+        grid.appendChild(figure);
+      });
+      return grid.childNodes.length ? section : null;
+    },
+
+    // Сопоставление без оценок и отправки данных: выбор действует только на открытой странице.
+    matching: function (b) {
+      var choices = Array.isArray(b.choices) ? b.choices : [];
+      var items = Array.isArray(b.items) ? b.items : [];
+      var wrap = el('section', { class: 'b-matching', 'aria-label': 'Литературные фрагменты' }, [
+        el('h3', { class: 'b-heading', text: 'Литературная путаница' }),
+        el('p', { class: 'b-matching__hint', text: 'Выбери номер картины для каждого фрагмента. Повторное нажатие отменяет выбор. Один номер — один фрагмент.' })
+      ]);
+      var rows = [];
+      items.forEach(function (item, index) {
+        if (!isObject(item) || !str(item.text)) return;
+        var label = str(item.label) || String(index + 1);
+        var group = el('div', { class: 'b-matching__choices', role: 'group', 'aria-label': 'Картина для фрагмента ' + label });
+        var row = { value: null, buttons: [] };
+        rows.push(row);
+        choices.forEach(function (choice) {
+          var button = el('button', { class: 'b-matching__button', type: 'button', text: String(choice), 'aria-label': 'Картина ' + choice, 'aria-pressed': 'false' });
+          row.buttons.push({ node: button, choice: choice });
+          button.addEventListener('click', function () {
+            if (row.value === choice) {
+              row.value = null;
+            } else {
+              rows.forEach(function (other) { if (other.value === choice) other.value = null; });
+              row.value = choice;
+            }
+            rows.forEach(function (entry) {
+              entry.buttons.forEach(function (option) {
+                option.node.setAttribute('aria-pressed', String(entry.value === option.choice));
+              });
+            });
+          });
+          group.appendChild(button);
+        });
+        var fragment = appendLines(el('p', { class: 'b-matching__text' + (item.kind === 'poem' ? ' b-matching__text--poem' : '') }), str(item.text));
+        wrap.appendChild(el('div', { class: 'b-matching__item' }, [
+          el('p', { class: 'b-matching__letter', text: label + '.' }),
+          fragment, group
+        ]));
+      });
+      return rows.length ? wrap : null;
+    },
+
+    'empty-frame': function (b) {
+      return el('section', { class: 'b-empty-frame' }, [
+        el('div', { class: 'b-empty-frame__inner' }, [
+          el('h3', { class: 'b-empty-frame__title', text: str(b.title) }),
+          el('p', { text: str(b.text) })
+        ])
+      ]);
+    },
+
     link: function (b) {
       var href = safeUrl(b.href, 'link');
       if (!href) { warn('Ссылка пропущена: недопустимый или пустой адрес.'); return null; }
@@ -981,3 +1082,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+

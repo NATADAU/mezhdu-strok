@@ -177,3 +177,13 @@ img {
 *:focus-visible {
   outline: none !important;
 }
+
+
+/* Галерея печатается целиком; подписи и литературные фрагменты сохраняются. */
+.b-gallery__hint, .b-matching__hint, .b-matching__choices, .gallery-dialog {
+  display: none !important;
+}
+.b-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4mm; }
+.b-gallery__figure, .b-matching__item, .b-empty-frame { break-inside: avoid; }
+.b-gallery__image--crop img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.b-gallery__figure img { width: auto; max-height: 80mm; margin: 0 auto; }
