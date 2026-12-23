@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="218" viewBox="0 0 680 218">
+  <title>Литературная загадка: чертёж</title>
+  <rect x="1" y="1" width="678" height="216" rx="5" fill="#fbf6eb" stroke="#d4c6ab" stroke-width="2"/>
+  <defs>
+    <marker id="a" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M10 2 2 6 10 10" fill="none" stroke="#344969" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <g fill="none" stroke="#344969" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 105H628"/>
+    <path d="M52 35V177 M628 35V177 M124 105V177 M214 105V177 M466 105V177 M556 105V177" stroke-width="1.5"/>
+    <path d="M52 51H628 M52 165H124 M124 165H214 M466 165H556 M556 165H628" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M460 97l12 16m0-16-12 16" stroke-width="2.4"/>
+  </g>
+  <g fill="#344969">
+    <circle cx="52" cy="105" r="5"/><circle cx="124" cy="105" r="5"/><circle cx="214" cy="105" r="5"/><circle cx="556" cy="105" r="5"/><circle cx="628" cy="105" r="5"/>
+  </g>
+  <g fill="#344969" font-family="Georgia,serif" font-size="30" font-style="italic" text-anchor="middle">
+    <text x="340" y="37">32</text><text x="88" y="151">4</text><text x="169" y="151">5</text><text x="511" y="151">5</text><text x="592" y="151">4</text>
+  </g>
+</svg>
