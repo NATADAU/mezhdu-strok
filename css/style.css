@@ -1590,7 +1590,7 @@ h4.b-heading {
   color: #bb872d;
   line-height: 1;
   text-shadow: 0 0 8px #f6d27880;
-  animation: festive-twinkle 3s ease-in-out infinite;
+  animation: festive-twinkle 5.6s ease-in-out infinite;
   animation-delay: var(--delay, 0s);
   transform-origin: center;
 }
@@ -1617,8 +1617,8 @@ h4.b-heading {
 }
 .festive-ribbon > span:nth-child(even) { transform: scaleX(-1); }
 @keyframes festive-twinkle {
-  0%, 100% { opacity: .48; transform: scale(.8); }
-  50% { opacity: 1; transform: scale(1.16); }
+  0%, 100% { opacity: .74; text-shadow: 0 0 3px #f6d27860; }
+  50% { opacity: 1; text-shadow: 0 0 9px #f6d278a0; }
 }
 @keyframes festive-glow {
   0%, 100% { opacity: .76; box-shadow: 0 0 4px currentColor; }
