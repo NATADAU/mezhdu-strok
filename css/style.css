@@ -1520,3 +1520,15 @@ h4.b-heading {
 @media (max-width: 350px) {
   .b-gallery__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Заключительное письмо */
+.b-image--compact {
+  max-width: 320px;
+  margin-inline: auto;
+}
+.b-image--compact img {
+  mix-blend-mode: multiply;
+}
+.b-sealed-letter > .b-paragraph + .b-paragraph {
+  margin-top: 1rem;
+}

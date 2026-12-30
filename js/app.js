@@ -72,6 +72,7 @@
   };
 
   var dom = {};
+  var letterKey = null;
 
   /* ------------------------------------------------------------------ *
    * Утилиты
@@ -406,7 +407,52 @@
     return img;
   }
 
+  // This key comes only from the reader's URL fragment, never from the server.
+  function base64urlBytes(value) {
+    var encoded = value.replace(/-/g, '+').replace(/_/g, '/');
+    while (encoded.length % 4) encoded += '=';
+    return Uint8Array.from(atob(encoded), function (c) { return c.charCodeAt(0); });
+  }
+
+  async function decryptLetter(block, key) {
+    var cryptoKey = await window.crypto.subtle.importKey(
+      'raw', base64urlBytes(key), { name: 'AES-GCM' }, false, ['decrypt']
+    );
+    var buffer = await window.crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: base64urlBytes(block.iv) },
+      cryptoKey, base64urlBytes(block.ciphertext)
+    );
+    var result = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buffer));
+    if (!Array.isArray(result) || !result.every(function (p) { return typeof p === 'string'; })) {
+      throw new Error('Invalid letter');
+    }
+    return result;
+  }
+
   var BLOCKS = {
+    'sealed-letter': function (b) {
+      var wrap = el('div', { class: 'b-sealed-letter' });
+      if (state.dryRun) return wrap;
+      var fallback = el('p', { class: 'b-paragraph', text: 'Это письмо для одного читателя. Оно откроется по ссылке из личного новогоднего сообщения.' });
+      wrap.appendChild(fallback);
+      if (!letterKey) return wrap;
+      if (!window.crypto || !window.crypto.subtle) {
+        fallback.textContent = 'Для открытия письма нужен современный браузер и защищённое соединение.';
+        return wrap;
+      }
+      fallback.textContent = 'Открываем письмо…';
+      decryptLetter(b, letterKey).then(function (paragraphList) {
+        clear(wrap);
+        paragraphList.forEach(function (text) {
+          var p = BLOCKS.paragraph({ text: text });
+          if (p) wrap.appendChild(p);
+        });
+      }).catch(function () {
+        fallback.textContent = 'Не удалось открыть письмо. Проверь, что ссылка из новогоднего сообщения скопирована целиком.';
+      });
+      return wrap;
+    },
+
     paragraph: function (b) {
       var text = str(b.text);
       return text ? appendLines(el('p', { class: 'b-paragraph' }), text) : null;
@@ -474,7 +520,7 @@
         width: (typeof b.width === 'number' && b.width > 0) ? Math.round(b.width) : null,
         height: (typeof b.height === 'number' && b.height > 0) ? Math.round(b.height) : null
       });
-      var figure = el('figure', { class: 'b-image' + (b.wide === true ? ' b-image--wide' : '') }, [
+      var figure = el('figure', { class: 'b-image' + (b.wide === true ? ' b-image--wide' : '') + (b.compact === true ? ' b-image--compact' : '') }, [
         img,
         (caption || credit) ? el('figcaption', null, [
           caption ? el('span', { class: 'b-image__caption', text: caption }) : null,
@@ -926,7 +972,14 @@
 
   function currentHash() {
     var raw = window.location.hash.slice(1);
-    try { return decodeURIComponent(raw); } catch (e) { return raw; }
+    var decoded;
+    try { decoded = decodeURIComponent(raw); } catch (e) { decoded = raw; }
+    var sealed = /^chapter-13~([A-Za-z0-9_-]{43})$/.exec(decoded);
+    if (sealed) {
+      letterKey = sealed[1];
+      return 'chapter-13';
+    }
+    return decoded;
   }
 
   function focusPublication() {
