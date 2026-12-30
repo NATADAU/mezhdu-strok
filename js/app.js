@@ -480,8 +480,24 @@
         var offset = 0;
         groups.forEach(function (g) {
           var part = el('div', { class: 'letter-part letter-part--' + g.kind });
-          paragraphList.slice(offset, offset + g.count).forEach(function (text) {
-            var p = BLOCKS.paragraph({ text: text });
+          paragraphList.slice(offset, offset + g.count).forEach(function (text, paragraphIndex) {
+            var emphasis = (Array.isArray(g.emphasis) ? g.emphasis : []).find(function (m) {
+              return isObject(m) && m.paragraph === paragraphIndex &&
+                Number.isInteger(m.start) && m.start >= 0 && Number.isInteger(m.length) && m.length > 0 &&
+                m.start + m.length <= text.length;
+            });
+            var p;
+            if (emphasis) {
+              var line = typography(text);
+              p = el('p', { class: 'b-paragraph' });
+              p.appendChild(document.createTextNode(line.slice(0, emphasis.start)));
+              var strong = el('strong', { class: 'letter-emphasis' });
+              strong.textContent = line.slice(emphasis.start, emphasis.start + emphasis.length);
+              p.appendChild(strong);
+              p.appendChild(document.createTextNode(line.slice(emphasis.start + emphasis.length)));
+            } else {
+              p = BLOCKS.paragraph({ text: text });
+            }
             if (p) part.appendChild(p);
           });
           wrap.appendChild(part);

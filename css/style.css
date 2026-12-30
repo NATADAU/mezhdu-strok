@@ -1530,31 +1530,21 @@ h4.b-heading {
   mix-blend-mode: multiply;
 }
 .b-sealed-letter {
-  padding-inline-start: .95rem;
+  padding-inline-start: 0;
 }
 .b-sealed-letter > .letter-part + .letter-part {
-  margin-top: .85rem;
+  margin-top: .65em;
 }
 .b-sealed-letter .letter-part > .b-paragraph + .b-paragraph {
-  margin-top: 0;
-  text-indent: 1.25em;
-}
-.b-sealed-letter .letter-part--intro > .b-paragraph + .b-paragraph,
-.b-sealed-letter .letter-part--farewell > .b-paragraph + .b-paragraph {
+  margin-top: .12em;
   text-indent: 0;
 }
-.b-sealed-letter .letter-part--advice {
-  position: relative;
+.b-sealed-letter .letter-emphasis {
+  font-weight: 600;
+  color: inherit;
 }
-.b-sealed-letter .letter-part--advice::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: -.82rem;
-  top: .83em;
-  width: .30rem;
-  height: .30rem;
-  background: var(--brass);
-  transform: rotate(45deg);
+.b-sealed-letter > .letter-part--farewell {
+  margin-top: .85em;
 }
 
 /* Новогоднее оформление заключительной иллюстрации */
