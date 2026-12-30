@@ -471,9 +471,21 @@
       fallback.textContent = 'Открываем письмо…';
       decryptLetter(b, letterKey).then(function (paragraphList) {
         clear(wrap);
-        paragraphList.forEach(function (text) {
-          var p = BLOCKS.paragraph({ text: text });
-          if (p) wrap.appendChild(p);
+        var groups = b.paragraphGroups;
+        var kinds = ['intro', 'advice', 'closing', 'farewell'];
+        var validGroups = Array.isArray(groups) && groups.every(function (g) {
+          return isObject(g) && kinds.indexOf(g.kind) >= 0 && Number.isInteger(g.count) && g.count > 0;
+        }) && groups.reduce(function (sum, g) { return sum + g.count; }, 0) === paragraphList.length;
+        if (!validGroups) groups = [{ kind: 'intro', count: paragraphList.length }];
+        var offset = 0;
+        groups.forEach(function (g) {
+          var part = el('div', { class: 'letter-part letter-part--' + g.kind });
+          paragraphList.slice(offset, offset + g.count).forEach(function (text) {
+            var p = BLOCKS.paragraph({ text: text });
+            if (p) part.appendChild(p);
+          });
+          wrap.appendChild(part);
+          offset += g.count;
         });
       }).catch(function () {
         fallback.textContent = 'Не удалось открыть письмо. Проверь, что ссылка из новогоднего сообщения скопирована целиком.';
