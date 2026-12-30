@@ -429,6 +429,35 @@
     return result;
   }
 
+  // Праздничные украшения только у компактной иллюстрации финального выпуска.
+  function festiveLetterDecoration() {
+    var root = el('div', { class: 'festive-decoration', 'aria-hidden': 'true' });
+    for (var arc = 0; arc < 2; arc++) {
+      var garland = el('span', { class: 'festive-garland', style: 'left:' + (arc * 50) + '%;' });
+      for (var i = 0; i < 6; i++) {
+        var t = (i + 0.5) / 6;
+        var x = t * 100;
+        var y = 6 + 28 * Math.sin(Math.PI * t);
+        garland.appendChild(el('span', {
+          class: 'festive-bulb festive-bulb--' + ((i + arc) % 3),
+          style: 'left:' + x + '%;top:' + y + 'px;--delay:' + (-(i + arc) * 0.36) + 's;'
+        }));
+      }
+      root.appendChild(garland);
+    }
+    [[7,25,1.3,0],[22,18,0.8,1.6],[89,29,1,0.8],[77,20,0.8,2.2],
+     [12,57,1.1,1.2],[92,68,1.3,0.4],[5,81,0.7,2.4],[86,88,0.8,1.0]].forEach(function (s) {
+      root.appendChild(el('span', { class: 'festive-star', text: '✦',
+        style: 'left:' + s[0] + '%;top:' + s[1] + '%;font-size:' + s[2] + 'rem;--delay:-' + s[3] + 's;' }));
+    });
+    ['left', 'right'].forEach(function (side) {
+      var ribbon = el('span', { class: 'festive-ribbon festive-ribbon--' + side });
+      for (var i = 0; i < 5; i++) ribbon.appendChild(el('span'));
+      root.appendChild(ribbon);
+    });
+    return root;
+  }
+
   var BLOCKS = {
     'sealed-letter': function (b) {
       var wrap = el('div', { class: 'b-sealed-letter' });
@@ -527,6 +556,7 @@
           credit ? el('span', { class: 'b-image__credit', text: credit }) : null
         ]) : null
       ]);
+      if (b.compact === true) figure.insertBefore(festiveLetterDecoration(), figure.firstChild);
       img.addEventListener('error', function () {
         var fallback = el('p', { class: 'b-image__error', text: alt ? 'Изображение не загрузилось: ' + alt : 'Изображение не загрузилось.' });
         if (img.parentNode) img.parentNode.replaceChild(fallback, img);

@@ -1532,3 +1532,101 @@ h4.b-heading {
 .b-sealed-letter > .b-paragraph + .b-paragraph {
   margin-top: 1rem;
 }
+
+/* Новогоднее оформление заключительной иллюстрации */
+.b-image--compact {
+  position: relative;
+  isolation: isolate;
+  max-width: 540px;
+  padding: 64px 0 8px;
+}
+.b-image--compact img {
+  position: relative;
+  width: 69%;
+  max-width: 320px;
+  margin-inline: auto;
+  z-index: 1;
+}
+.festive-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.festive-garland {
+  position: absolute;
+  width: 50%;
+  height: 36px;
+  top: 2px;
+  border-bottom: 2px solid #58704a;
+  border-radius: 0 0 50% 50%;
+}
+.festive-bulb {
+  position: absolute;
+  width: 8px;
+  height: 13px;
+  border-radius: 55% 55% 50% 50%;
+  background: #e5a735;
+  color: #e5a735;
+  box-shadow: 0 0 7px currentColor;
+  transform: translateX(-50%);
+  animation: festive-glow 3.6s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+.festive-bulb::before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 4px;
+  top: -2px;
+  left: 1.5px;
+  background: #58704a;
+  border-radius: 1px;
+}
+.festive-bulb--1 { background: #bd3e44; color: #bd3e44; }
+.festive-bulb--2 { background: #6d9250; color: #6d9250; }
+.festive-star {
+  position: absolute;
+  color: #bb872d;
+  line-height: 1;
+  text-shadow: 0 0 8px #f6d27880;
+  animation: festive-twinkle 3s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  transform-origin: center;
+}
+.festive-ribbon {
+  display: block;
+  position: absolute;
+  width: 20px;
+  height: 96px;
+  top: 39%;
+  transform: rotate(-22deg);
+  color: #aa3c45;
+}
+.festive-ribbon--left { left: 5%; }
+.festive-ribbon--right { right: 4%; color: #b88a2b; transform: rotate(24deg); top: 43%; }
+.festive-ribbon > span {
+  display: block;
+  width: 20px;
+  height: 17px;
+  margin-bottom: -2px;
+  border: 3px solid currentColor;
+  border-top: 0;
+  border-right: 0;
+  border-radius: 0 0 0 16px;
+}
+.festive-ribbon > span:nth-child(even) { transform: scaleX(-1); }
+@keyframes festive-twinkle {
+  0%, 100% { opacity: .48; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+@keyframes festive-glow {
+  0%, 100% { opacity: .76; box-shadow: 0 0 4px currentColor; }
+  50% { opacity: 1; box-shadow: 0 0 11px currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-star, .festive-bulb { animation: none; }
+}
+@media print {
+  .festive-star, .festive-bulb { animation: none; }
+}
