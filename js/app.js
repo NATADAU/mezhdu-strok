@@ -452,7 +452,6 @@
     });
     ['left', 'right'].forEach(function (side) {
       var ribbon = el('span', { class: 'festive-ribbon festive-ribbon--' + side });
-      for (var i = 0; i < 5; i++) ribbon.appendChild(el('span'));
       root.appendChild(ribbon);
     });
     return root;

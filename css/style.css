@@ -1537,6 +1537,7 @@ h4.b-heading {
 .b-image--compact {
   position: relative;
   isolation: isolate;
+  background: var(--paper);
   max-width: 540px;
   padding: 64px 0 8px;
 }
@@ -1597,25 +1598,30 @@ h4.b-heading {
 .festive-ribbon {
   display: block;
   position: absolute;
-  width: 20px;
-  height: 96px;
-  top: 39%;
-  transform: rotate(-22deg);
-  color: #aa3c45;
+  width: 42px;
+  height: 92px;
+  top: 40%;
+  transform: rotate(-12deg);
+  --ribbon-shading: linear-gradient(137deg, #8c2639 0%, #d85f66 22%, #f29a91 31%, #ad3446 44%, #7e2435 51%, #cb5961 65%, #f1948b 76%, #9f3445 91%, #782735 100%);
+  filter: drop-shadow(1px 2px 1px #5b38252a);
 }
-.festive-ribbon--left { left: 5%; }
-.festive-ribbon--right { right: 4%; color: #b88a2b; transform: rotate(24deg); top: 43%; }
-.festive-ribbon > span {
-  display: block;
-  width: 20px;
-  height: 17px;
-  margin-bottom: -2px;
-  border: 3px solid currentColor;
-  border-top: 0;
-  border-right: 0;
-  border-radius: 0 0 0 16px;
+.festive-ribbon--left { left: 3%; }
+.festive-ribbon--right {
+  right: 3%;
+  top: 44%;
+  transform: rotate(14deg) scaleX(-1);
+  --ribbon-shading: linear-gradient(137deg, #96661f 0%, #ddb14d 22%, #f9dc82 31%, #be8b2f 44%, #966421 51%, #dbb155 65%, #ffe5a3 76%, #b17a29 91%, #926020 100%);
 }
-.festive-ribbon > span:nth-child(even) { transform: scaleX(-1); }
+.festive-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ribbon-shading);
+  clip-path: path("M 8 0 C 29 3 41 15 37 26 C 34 35 16 36 13 46 C 10 53 19 55 29 60 C 45 68 40 83 16 92 L 12 84 C 28 77 32 69 22 66 C 10 61 1 56 5 45 C 8 32 28 30 30 23 C 33 15 20 11 5 8 Z");
+}
+@media (max-width: 390px) {
+  .festive-ribbon { scale: .8; }
+}
 @keyframes festive-twinkle {
   0%, 100% { opacity: .74; text-shadow: 0 0 3px #f6d27860; }
   50% { opacity: 1; text-shadow: 0 0 9px #f6d278a0; }
